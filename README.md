@@ -1,8 +1,17 @@
+
 # CareerLens AI
 
 **Know where your resume stands before a recruiter does.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20CareerLens%20AI-6d5ce0?style=for-the-badge&logo=streamlit&logoColor=white)](https://careerlens-genai.streamlit.app/)
+
 CareerLens AI compares your resume with a job description, shows the skill gaps, and helps you prepare for the interview. It is built with Python, Streamlit and Google Gemini.
+
+## Live Demo
+
+**[Launch CareerLens AI](https://careerlens-genai.streamlit.app/)**
+
+The application is deployed on Streamlit Community Cloud and can be accessed directly from your browser without any installation.
 
 ## Features
 
@@ -27,7 +36,7 @@ flowchart TD
     B --> H
 ```
 
-### Match score
+### Match Score
 
 Gemini rates four areas from 0 to 100. The app then calculates the final score in Python.
 
@@ -38,11 +47,11 @@ Gemini rates four areas from 0 to 100. The app then calculates the final score i
 | Job keywords | 20% |
 | Education | 10% |
 
-### Retrieval-augmented chat
+### Retrieval-Augmented Chat
 
-Documents are split into 700-character chunks with a 100-character overlap. Each chunk is embedded with `gemini-embedding-001`. Vectors are normalized, so the FAISS inner product search gives cosine similarity. The top 5 chunks are passed to the model as context.
+Documents are split into 700-character chunks with a 100-character overlap. Each chunk is embedded with `gemini-embedding-001`. Vectors are normalized, so the FAISS inner product search gives cosine similarity. Up to 5 relevant chunks are passed to the model as context.
 
-### Agent tools
+### Agent Tools
 
 The agent uses Gemini function calling, with up to 5 rounds of tool use per request.
 
@@ -57,11 +66,21 @@ The agent uses Gemini function calling, with up to 5 rounds of tool use per requ
 
 ## Tech Stack
 
-Python, Streamlit, Google Gemini API, FAISS, NumPy, Pydantic, PyPDF and ReportLab
+- Python
+- Streamlit
+- Google Gemini API
+- Gemini Embeddings
+- FAISS
+- NumPy
+- Pydantic
+- PyPDF
+- ReportLab
 
 ## Getting Started
 
 You need Python 3.10 or newer and a Gemini API key from [Google AI Studio](https://aistudio.google.com/).
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/rohankr08/CareerLens-AI.git
@@ -69,11 +88,16 @@ cd CareerLens-AI
 python -m venv venv
 ```
 
-Activate the environment:
+Activate the environment on Windows:
 
 ```bash
-venv\Scripts\activate        # Windows
-source venv/bin/activate     # macOS / Linux
+venv\Scripts\activate
+```
+
+For macOS / Linux:
+
+```bash
+source venv/bin/activate
 ```
 
 Install the dependencies:
@@ -106,12 +130,28 @@ CareerLens-AI/
 └── README.md
 ```
 
+## Concepts Implemented
+
+- Generative AI
+- Large Language Models
+- Prompt Engineering
+- Retrieval-Augmented Generation (RAG)
+- Vector Embeddings
+- Semantic Search
+- Cosine Similarity
+- Structured Outputs
+- Agentic AI
+- Function Calling
+- Session State Management
+
 ## Privacy and Limitations
 
 - Resume and job description text is sent to the Gemini API. Do not upload confidential information.
 - Scanned or image-only PDFs are not supported.
 - The vector index and chat history are kept only for the current session.
 - Match and interview scores are AI estimates, not official ATS scores or hiring decisions.
+- API rate limits may temporarily affect availability.
+- The deployed application may take some time to start after inactivity.
 
 ## Future Improvements
 
